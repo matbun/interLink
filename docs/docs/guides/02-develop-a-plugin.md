@@ -171,6 +171,17 @@ The order of the pods gives their ranks; rank 0 is the head. Answer 400 with a
 text body for a bad request or a permanent refusal, and 503 when the group
 cannot be taken now.
 
+### POST /exec (optional)
+
+Runs a command in a container of a running pod, the way `kubectl exec` does. A
+plugin that implements it lists `exec` in the `capabilities` of its ping answer.
+The API server forwards `/exec` with its query as it came: `namespace`, `pod`
+(the pod's UID) and `container`, then the kubelet's `command` (once per word),
+`input`, `output`, `error` and `tty`. The plugin answers with the kubelet's exec
+protocol (SPDY or WebSocket streams), which the API server relays both ways until
+the command ends. Answer 501 when exec is off, and 409 while the pod's job runs
+nowhere yet.
+
 ## Developing with the Python SDK
 
 ### Basic Plugin Structure

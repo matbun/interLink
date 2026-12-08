@@ -194,6 +194,7 @@ func main() {
 	mutex.HandleFunc("/delete", interLinkAPIs.DeleteHandler)
 	mutex.HandleFunc("/pinglink", interLinkAPIs.Ping)
 	mutex.HandleFunc("/getLogs", interLinkAPIs.GetLogsHandler)
+	mutex.HandleFunc("/exec", interLinkAPIs.ExecHandler)
 	mutex.HandleFunc("/updateCache", interLinkAPIs.UpdateCacheHandler)
 	mutex.HandleFunc("/version", api.VersionHandler(interlink.Version))
 
